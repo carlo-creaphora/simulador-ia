@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #090a0f;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -12,15 +12,121 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
+  min-height: 100vh;
+  overflow: hidden;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.react-flow__edge-text {
+  fill: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(226, 232, 240, 0.58);
+  stroke-width: 1.8;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: rgba(147, 197, 253, 0.9);
+}
+
+.react-flow__edge-textbg {
+  fill: rgba(0, 0, 0, 0.58);
+}
+
+.react-flow__controls-button {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: white !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+    size: letter;
+  }
+
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+  }
+
+  html,
+  body {
+    min-height: auto;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body * {
+    box-shadow: none !important;
+  }
+
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .report-print-surface {
+    min-height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .report-print-surface > div {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .report-print-surface section,
+  .report-print-surface article,
+  .report-print-surface div {
+    break-inside: avoid;
+  }
+
+  .report-print-surface .bg-\[\#090a0f\],
+  .report-print-surface [class*="bg-black"],
+  .report-print-surface [class*="bg-white/"],
+  .report-print-surface [class*="bg-blue"],
+  .report-print-surface [class*="bg-violet"],
+  .report-print-surface [class*="bg-rose"] {
+    background: #ffffff !important;
+  }
+
+  .report-print-surface [class*="text-white"],
+  .report-print-surface [class*="text-blue"],
+  .report-print-surface [class*="text-violet"],
+  .report-print-surface [class*="text-rose"],
+  .report-print-surface [class*="text-amber"] {
+    color: #0f172a !important;
+  }
+
+  .report-print-surface [class*="border"] {
+    border-color: #cbd5e1 !important;
+  }
 }
